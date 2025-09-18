@@ -35,10 +35,8 @@ func FastSearch(out io.Writer) {
 	foundUsers := strings.Builder{}
 	uniqueBrowsers := 0
 
-	i := -1
 	user := new(User)
-	for scanner.Scan() {
-		i++
+	for i := 0; scanner.Scan(); i++ {
 		lineBytes := scanner.Bytes()
 		err := json.Unmarshal(lineBytes, user)
 		if err != nil {
@@ -47,14 +45,13 @@ func FastSearch(out io.Writer) {
 
 		var isAndroid, isMSIE bool
 		for _, browser := range user.Browsers {
-			hasAndroid := strings.Contains(browser, "Android")
-			hasMSIE := strings.Contains(browser, "MSIE")
+			var hasAndroid, hasMSIE bool
 
-			if hasAndroid {
+			if hasAndroid = strings.Contains(browser, "Android"); hasAndroid {
 				isAndroid = true
 			}
 
-			if hasMSIE {
+			if hasMSIE = strings.Contains(browser, "MSIE"); hasMSIE {
 				isMSIE = true
 			}
 
@@ -72,7 +69,6 @@ func FastSearch(out io.Writer) {
 			continue
 		}
 
-		// log.Println("Android and MSIE user:", user["Name"], user["Email"])
 		email := strings.ReplaceAll(user.Email, "@", " [at] ")
 		foundUsers.WriteString(fmt.Sprintf("[%d] %s <%s>\n", i, user.Name, email))
 	}
